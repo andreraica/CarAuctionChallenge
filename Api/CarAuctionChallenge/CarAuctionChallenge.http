@@ -1,0 +1,6 @@
+@CarAuctionChallenge_HostAddress = http://localhost:5013
+
+GET {{CarAuctionChallenge_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

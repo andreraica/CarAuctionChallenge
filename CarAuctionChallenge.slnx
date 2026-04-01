@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/API/">
+    <Project Path="Api/CarAuctionChallenge/CarAuctionChallenge.csproj" />
+  </Folder>
+  <Folder Name="/Domains/" />
+  <Folder Name="/Domains/Auction/">
+    <Project Path="Domains/Auction/Constellation.Domains.Auction.CarAuctionChallenge.Application/Constellation.Domains.Auction.Application.csproj" Id="9f56ce14-703b-4746-8fc1-d531e343157d" />
+    <Project Path="Domains/Auction/Constellation.Domains.Auction.CarAuctionChallenge.Data/Constellation.Domains.Auction.Data.csproj" Id="5c99361a-36bb-4cf7-bfaf-bd393024d406" />
+    <Project Path="Domains/Auction/Constellation.Domains.Auction.CarAuctionChallenge.Domain/Constellation.Domains.Auction.Domain.csproj" Id="d7151ed5-fa95-443d-ade1-ba7e80ce478a" />
+  </Folder>
+  <Folder Name="/Domains/Auction/Tests/" />
+</Solution>

@@ -1,6 +1,6 @@
 <Solution>
   <Folder Name="/API/">
-    <Project Path="Api/CarAuctionChallenge/CarAuctionChallenge.csproj" />
+    <Project Path="Api/CarAuctionChallenge.csproj" />
   </Folder>
   <Folder Name="/Domains/" />
   <Folder Name="/Domains/Auction/">
@@ -9,4 +9,7 @@
     <Project Path="Domains/Auction/Constellation.Domains.Auction.CarAuctionChallenge.Domain/Constellation.Domains.Auction.Domain.csproj" Id="d7151ed5-fa95-443d-ade1-ba7e80ce478a" />
   </Folder>
   <Folder Name="/Domains/Auction/Tests/" />
+  <Folder Name="/Solution Items/">
+    <File Path="readme.md" />
+  </Folder>
 </Solution>

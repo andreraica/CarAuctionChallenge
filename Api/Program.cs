@@ -9,6 +9,7 @@ builder.Services.AddAuctionApplication();
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+//builder.Services.AddFluentValidation(); // This requires the using above
 
 var app = builder.Build();
 

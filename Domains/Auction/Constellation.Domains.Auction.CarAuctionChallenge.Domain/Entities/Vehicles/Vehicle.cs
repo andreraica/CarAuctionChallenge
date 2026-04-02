@@ -24,7 +24,7 @@
             if (string.IsNullOrWhiteSpace(model))
                 throw new ArgumentException("Model cannot be empty");
 
-            if (year < 1886) // first car invented
+            if (year < 1886)
                 throw new ArgumentException("Invalid year");
 
             if (startingBid < 0)

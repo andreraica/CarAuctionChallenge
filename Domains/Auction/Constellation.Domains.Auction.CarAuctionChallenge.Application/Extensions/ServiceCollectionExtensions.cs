@@ -3,7 +3,9 @@ using Constellation.Domains.Auction.Application.Commands.CloseAuction;
 using Constellation.Domains.Auction.Application.Commands.PlaceBid;
 using Constellation.Domains.Auction.Application.Commands.StartAuction;
 using Constellation.Domains.Auction.Application.Queries.SearchVehicles;
+using Constellation.Domains.Auction.Application.Validators;
 using Constellation.Domains.Auction.Data.Extensions;
+using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
@@ -14,6 +16,7 @@ namespace Constellation.Domains.Auction.Application.Extensions
         public static IServiceCollection AddAuctionApplication(this IServiceCollection services)
         {
             AddHandlers(services);
+            AddValidators(services);
 
             services.AddAuctionData();
             return services;
@@ -26,6 +29,13 @@ namespace Constellation.Domains.Auction.Application.Extensions
             services.TryAddScoped<ICloseAuctionCommandHandler, CloseAuctionCommandHandler>();
             services.TryAddScoped<IStartAuctionCommandHandler, StartAuctionCommandHandler>();
             services.TryAddScoped<IPlaceBidCommandHandler, PlaceBidCommandHandler>();
+        }
+
+        private static void AddValidators(this IServiceCollection services)
+        {
+            services.AddValidatorsFromAssemblyContaining<AddVehicleRequestValidator>();
+            services.AddValidatorsFromAssemblyContaining<PlaceBidRequestValidator>();
+            services.AddValidatorsFromAssemblyContaining<StartAuctionRequestValidator>();
         }
     }
 }

@@ -1,5 +1,6 @@
 ﻿using Constellation.Domains.Auction.Data.Interfaces;
 using Constellation.Domains.Auction.Domain.Entities.Vehicles;
+using Constellation.Domains.Auction.Domain.Enums;
 
 namespace Constellation.Domains.Auction.Data.Repositories
 {
@@ -28,6 +29,37 @@ namespace Constellation.Domains.Auction.Data.Repositories
         {
             _inMemoryDatabase.Vehicles.Add(vehicle);
             return Task.CompletedTask;
+        }
+
+        public async Task<IEnumerable<Vehicle>> SearchAsync(string? manufacturer = null, string? model = null, int? year = null, EVehicleType? type = null)
+        {
+            var queryable = _inMemoryDatabase.Vehicles.AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(manufacturer))
+                queryable = queryable.Where(v => v.Manufacturer == manufacturer);
+
+            if (!string.IsNullOrWhiteSpace(model))
+                queryable = queryable.Where(v => v.Model == model);
+
+            if (year.HasValue)
+                queryable = queryable.Where(v => v.Year == year.Value);
+
+            if (type.HasValue)
+                queryable = FilterByType(queryable, type.Value);
+
+            return queryable.ToList();
+        }
+
+        private IQueryable<Vehicle> FilterByType(IQueryable<Vehicle> vehicles, EVehicleType type)
+        {
+            return type switch
+            {
+                EVehicleType.Sedan => vehicles.OfType<Sedan>(),
+                EVehicleType.SUV => vehicles.OfType<SUV>(),
+                EVehicleType.Truck => vehicles.OfType<Truck>(),
+                EVehicleType.Hatchback => vehicles.OfType<Hatchback>(),
+                _ => vehicles
+            };
         }
     }
 }

@@ -7,6 +7,6 @@ namespace Constellation.Domains.Auction.Application.Queries.SearchVehicles
         public string? Manufacturer { get; set; }
         public string? Model { get; set; }
         public int? Year { get; set; }
-        public VehicleType? Type { get; set; }
+        public EVehicleType? Type { get; set; }
     }
 }

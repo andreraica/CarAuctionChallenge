@@ -8,7 +8,6 @@ namespace Constellation.Domains.Auction.Application.Validators
     {
         public AddVehicleRequestValidator()
         {
-            // Base validations
             RuleFor(x => x.Id)
                 .NotEmpty();
 
@@ -26,7 +25,11 @@ namespace Constellation.Domains.Auction.Application.Validators
             RuleFor(x => x.Type)
                 .IsInEnum();
 
-            // Polymorphic validations
+            RuleFor(x => x.StartingBid)
+                .GreaterThan(0)
+                .WithMessage("StartingBid must be greater than 0 when provided.");
+
+            // Specific types validations
             When(x => x.Type == EVehicleType.Sedan || x.Type == EVehicleType.Hatchback, () =>
             {
                 RuleFor(x => x.NumberOfDoors)

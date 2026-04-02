@@ -18,6 +18,12 @@ namespace Constellation.Domains.Auction.Application.Commands.CloseAuction
                 .WaitAndRetryAsync(3, retryAttempt => TimeSpan.FromMilliseconds(200 * retryAttempt));
         }
 
+        /// <summary>
+        /// Closes an active auction.
+        /// </summary>
+        /// <param name="command"></param>
+        /// <returns></returns>
+        /// <exception cref="InvalidOperationException"></exception>
         public async Task HandleAsync(CloseAuctionCommand command)
         {
             var auction = await _retryPolicy.ExecuteAsync(() => _auctionRepository.GetByIdAsync(command.AuctionId));

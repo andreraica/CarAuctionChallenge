@@ -1,6 +1,7 @@
 ﻿using Constellation.Domains.Auction.Application.Commands.CloseAuction;
 using Constellation.Domains.Auction.Application.Commands.PlaceBid;
 using Constellation.Domains.Auction.Application.Commands.StartAuction;
+using Constellation.Domains.Auction.Application.Extensions.Mappings;
 using Constellation.Domains.Auction.Application.Requests;
 using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
@@ -24,12 +25,11 @@ namespace CarAuctionChallenge.Controllers
             var command = new StartAuctionCommand()
             {
                 AuctionId = request.AuctionId,
-                VehicleId = request.VehicleId,
-                StartingBid = request.StartingBid
+                VehicleId = request.VehicleId
             };
             
-            await handler.HandleAsync(command);
-            return Created();
+            var auction = await handler.HandleAsync(command);
+            return Created(nameof(Close), auction.ToResponse());
         }
 
         [HttpPut("{auctionId}/close")]

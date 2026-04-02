@@ -1,7 +1,7 @@
 ﻿using Constellation.Domains.Auction.Application.Commands.AddVehicle;
+using Constellation.Domains.Auction.Application.Extensions.Mappings;
 using Constellation.Domains.Auction.Application.Queries.SearchVehicles;
 using Constellation.Domains.Auction.Application.Requests;
-using Constellation.Domains.Auction.Application.Responses;
 using Constellation.Domains.Auction.Domain.Enums;
 using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
@@ -12,6 +12,9 @@ namespace CarAuctionChallenge.Controllers
     [Route("api/[controller]")]
     public class VehiclesController : ControllerBase
     {
+        /// <summary>
+        /// Search for vehicles on the auction system.
+        /// </summary>
         [HttpGet("search")]
         public async Task<IActionResult> SearchAsync(
             [FromQuery] string? manufacturer,
@@ -30,9 +33,12 @@ namespace CarAuctionChallenge.Controllers
 
             var result = await _handler.HandleAsync(query);
 
-            return Ok(result);
+            return Ok(result.ToResponse());
         }
 
+        /// <summary>
+        /// Add New Vehicle to the auction system
+        /// </summary>
         [HttpPost]
         public async Task<IActionResult> AddAsync([FromBody] AddVehicleRequest request, 
             [FromServices] IAddVehicleCommandHandler _handler,
@@ -52,21 +58,13 @@ namespace CarAuctionChallenge.Controllers
                 Year = request.Year,
                 Type = request.Type,
                 NumberOfDoors = request.NumberOfDoors,
-                NumberOfSeats = request.NumberOfSeats
+                NumberOfSeats = request.NumberOfSeats,
+                StartingBid = request.StartingBid
             };
 
-            await _handler.HandleAsync(command);
+            var vehicle = await _handler.HandleAsync(command);
 
-            var result = new VehicleResponse()
-            {
-                Id = command.Id,
-                Manufacturer = command.Manufacturer,
-                Model = command.Model,
-                Year = command.Year,
-                Type = command.Type
-            };
-
-            return Created(nameof(SearchAsync), result);
+            return Created(nameof(SearchAsync), vehicle.ToResponse());
         }
     }
 }

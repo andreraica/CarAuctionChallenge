@@ -6,7 +6,7 @@
         public string Manufacturer { get; protected set; }
         public string Model { get; protected set; }
         public int Year { get; protected set; }
-        public decimal StartingBid { get; set; }
+        public decimal StartingBid { get; protected set; }
 
         protected Vehicle(
             string id,
@@ -34,6 +34,7 @@
             Manufacturer = manufacturer;
             Model = model;
             Year = year;
+            StartingBid = startingBid;
         }
     }
 }

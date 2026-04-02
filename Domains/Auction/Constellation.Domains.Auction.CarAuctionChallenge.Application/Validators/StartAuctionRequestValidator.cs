@@ -14,11 +14,6 @@ namespace Constellation.Domains.Auction.Application.Validators
             RuleFor(x => x.VehicleId)
                 .NotEmpty()
                 .WithMessage("VehicleId is required.");
-
-            RuleFor(x => x.StartingBid)
-                .GreaterThan(0)
-                .When(x => x.StartingBid.HasValue)
-                .WithMessage("StartingBid must be greater than 0 when provided.");
         }
     }
 }

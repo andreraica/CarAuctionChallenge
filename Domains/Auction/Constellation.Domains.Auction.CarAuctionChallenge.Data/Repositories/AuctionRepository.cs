@@ -27,7 +27,7 @@ namespace Constellation.Domains.Auction.Data.Repositories
         public async Task<AuctionEntity?> GetByVehicleIdAsync(string id)
         {
             var result = await this.GetAllAsync();
-            return result.SingleOrDefault(x => x.VehicleId == id);
+            return result.SingleOrDefault(x => x.Vehicle?.Id == id);
         }
 
         public Task AddAsync(AuctionEntity auction)

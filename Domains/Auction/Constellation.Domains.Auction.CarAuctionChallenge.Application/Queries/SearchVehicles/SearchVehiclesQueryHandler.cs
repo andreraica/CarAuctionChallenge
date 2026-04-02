@@ -1,6 +1,5 @@
-﻿using Constellation.Domains.Auction.Application.Extensions.Mappings;
-using Constellation.Domains.Auction.Application.Responses;
-using Constellation.Domains.Auction.Data.Interfaces;
+﻿using Constellation.Domains.Auction.Data.Interfaces;
+using Constellation.Domains.Auction.Domain.Entities.Vehicles;
 
 namespace Constellation.Domains.Auction.Application.Queries.SearchVehicles
 {
@@ -13,11 +12,11 @@ namespace Constellation.Domains.Auction.Application.Queries.SearchVehicles
             _repository = repository;
         }
 
-        public async Task<IEnumerable<VehicleResponse>> HandleAsync(SearchVehiclesQuery query)
+        public async Task<IEnumerable<Vehicle>> HandleAsync(SearchVehiclesQuery query)
         {
             var vehicles = await _repository.SearchAsync(query.Manufacturer, query.Model, query.Year, query.Type);
 
-            return vehicles.ToResponse();
+            return vehicles;
         }
     }
 }

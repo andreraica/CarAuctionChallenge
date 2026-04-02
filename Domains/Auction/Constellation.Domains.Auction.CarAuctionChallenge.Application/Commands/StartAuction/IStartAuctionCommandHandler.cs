@@ -1,7 +1,9 @@
-﻿namespace Constellation.Domains.Auction.Application.Commands.StartAuction
+﻿using AuctionEntity = Constellation.Domains.Auction.Domain.Entities.Auctions.Auction;
+
+namespace Constellation.Domains.Auction.Application.Commands.StartAuction
 {
     public interface IStartAuctionCommandHandler
     {
-        Task HandleAsync(StartAuctionCommand command);
+        Task<AuctionEntity> HandleAsync(StartAuctionCommand command);
     }
 }

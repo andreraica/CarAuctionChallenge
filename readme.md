@@ -1,10 +1,12 @@
 # About Project
 
-This is a Auction API project developed using .NET Core. The API allows users to manage vehicles, start auctions, place bids, and close auctions. 
-The project was designed with scalability and maintainability in mind, following best practices such as Domain-Driven Design (DDD) and the CQRS pattern.
+This project is an Auction API built with .NET Core, designed to manage vehicles, initiate auctions, handle bids, and close auction processes.
 
+It was developed with a strong focus on scalability and maintainability, leveraging best practices such as Domain-Driven Design (DDD) and the CQRS pattern to ensure clear separation of concerns and a well-structured architecture.
 
-# Scalability & Architectural Considerations
+After start the project access the Swagger: **http://localhost:5013/swagger**
+
+# Project Considerations
 
 The project was designed with scalability and future growth in mind:
 
@@ -22,16 +24,50 @@ The CQRS (Command Query Responsibility Segregation) pattern was applied to separ
 
 * Resilience with Polly
 Retry policies were implemented using Polly to provide basic resilience and improve fault tolerance in transient failure scenarios.
+ 
+* Fluent Validation
+Fluent Validation was used to implement validation rules for incoming requests, ensuring data integrity and providing clear
+
+* Extensions
+Extensions were implemented to enhance the readability and maintainability of the codebase, allowing for cleaner and more expressive code.
 
 * Swagger Documentation
 Swagger was added and is available in the development environment for API exploration and testing:
 http://localhost:5013/swagger
 
----
+In general the project was guided by the specifications with some extra validations, properties
+
+# Limitations / Not Implemented
+
+The following aspects were not implemented in this project:
+
+* Data Layer Unit Tests
+Unit tests were not applied to the data layer due to its simplicity. However, unit tests were implemented for other components that contain business logic.
+
+* Security
+No security policies were implemented. A possible improvement would be to use JWT authentication with [Authorize] attributes applied to a base controller.
+
+* Database
+A database was not used. Instead, a singleton in-memory class was implemented to store data for demonstration purposes.
+
+* HTTPS Configuration
+The application was not configured to enforce secure connections (HTTPS).
+
+* Complec Object Mapping
+Mapping (e.g., using a mapper or transformation layer) was not implemented due to the low complexity of the project.
+
+* Monitoring log
+Basic monitoring/logging/tracing should be added for production readiness.
 
 # API Endpoints
 
+Follow the APIs endpoints and the base test flow:
+
+http://localhost:5013/swagger
+
 ## Add Vehicles
+
+Add vehicle into auction system
 
 **POST** api/vehicles
 
@@ -77,23 +113,26 @@ Example: TRUCK
 }
 ```
 
-## Vehicles
+## Search Vehicles (OPTIONAL)
 
 **GET** /api/Vehicles/search?manufacturer=TOYOTA
 
 ## Start Auction
+
+Creates and start the Auction
 
 **POST** api/auctions/start
 
 ```json
 {
   "auctionId": "AUC1",
-  "vehicleId": "SUV1",
-  "startingBid": 1000
+  "vehicleId": "SUV1"
 }
 ```
 
 ## Place a Bid
+
+Place an auction bid
 
 **POST** api/Auctions/bid
 
@@ -107,28 +146,7 @@ Example: TRUCK
 
 ## Close Auction
 
+Closes the auction
+
 **PUT** /api/Auctions/AUC1/close
-
----
-
-Limitations / Not Implemented
-
-The following aspects were not implemented in this project:
-
-* Data Layer Unit Tests
-Unit tests were not applied to the data layer due to its simplicity. However, unit tests were implemented for other components that contain business logic.
-
-* Security
-No security policies were implemented. A possible improvement would be to use JWT authentication with [Authorize] attributes applied to a base controller.
-
-* Database
-A database was not used. Instead, a singleton in-memory class was implemented to store data for demonstration purposes.
-
-* HTTPS Configuration
-The application was not configured to enforce secure connections (HTTPS).
-
-* Object Mapping
-Mapping (e.g., using a mapper or transformation layer) was not implemented due to the low complexity of the project.
-
-* Monitoring log
 

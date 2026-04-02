@@ -10,7 +10,7 @@ namespace Constellation.Domains.Auction.Application.Commands.AddVehicle
         public int Year { get; set; }
         public decimal StartingBid { get; set; }
 
-        public VehicleType Type { get; set; }
+        public EVehicleType Type { get; set; }
 
         // específicos
         public int? NumberOfDoors { get; set; }

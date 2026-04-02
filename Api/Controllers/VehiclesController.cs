@@ -17,7 +17,7 @@ namespace CarAuctionChallenge.Controllers
             [FromQuery] string? manufacturer,
             [FromQuery] string? model,
             [FromQuery] int? year,
-            [FromQuery] VehicleType? type,
+            [FromQuery] EVehicleType? type,
             [FromServices] ISearchVehiclesQueryHandler _handler)
         {
             var query = new SearchVehiclesQuery
@@ -52,8 +52,7 @@ namespace CarAuctionChallenge.Controllers
                 Year = request.Year,
                 Type = request.Type,
                 NumberOfDoors = request.NumberOfDoors,
-                NumberOfSeats = request.NumberOfSeats,
-                StartingBid = request.StartingBid
+                NumberOfSeats = request.NumberOfSeats
             };
 
             await _handler.HandleAsync(command);

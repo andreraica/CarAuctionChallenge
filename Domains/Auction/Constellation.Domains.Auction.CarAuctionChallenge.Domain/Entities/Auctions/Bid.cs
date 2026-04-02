@@ -2,19 +2,19 @@
 {
     public class Bid
     {
-        public string Bidder { get; private set; }
+        public string BidderName { get; private set; }
         public decimal Amount { get; private set; }
         public DateTime CreatedAt { get; private set; }
 
-        public Bid(string bidder, decimal amount)
+        public Bid(string bidderName, decimal amount)
         {
-            if (string.IsNullOrWhiteSpace(bidder))
-                throw new ArgumentException("Bidder is required");
+            if (string.IsNullOrWhiteSpace(bidderName))
+                throw new ArgumentException("Bidder name is required");
 
             if (amount <= 0)
                 throw new ArgumentException("Bid amount must be greater than zero");
 
-            Bidder = bidder;
+            BidderName = bidderName;
             Amount = amount;
             CreatedAt = DateTime.UtcNow;
         }

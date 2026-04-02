@@ -36,7 +36,7 @@ namespace Constellation.Domains.Auction.Application.Commands.AddVehicle
         {
             return cmd.Type switch
             {
-                VehicleType.Sedan => new Sedan(
+                EVehicleType.Sedan => new Sedan(
                     cmd.Id,
                     cmd.Manufacturer,
                     cmd.Model,
@@ -45,7 +45,7 @@ namespace Constellation.Domains.Auction.Application.Commands.AddVehicle
                     cmd.NumberOfDoors ?? throw new ArgumentException("NumberOfDoors required")
                 ),
 
-                VehicleType.SUV => new SUV(
+                EVehicleType.SUV => new SUV(
                     cmd.Id,
                     cmd.Manufacturer,
                     cmd.Model,
@@ -54,7 +54,7 @@ namespace Constellation.Domains.Auction.Application.Commands.AddVehicle
                     cmd.NumberOfSeats ?? throw new ArgumentException("NumberOfSeats required")
                 ),
 
-                VehicleType.Truck => new Truck(
+                EVehicleType.Truck => new Truck(
                     cmd.Id,
                     cmd.Manufacturer,
                     cmd.Model,
@@ -63,7 +63,7 @@ namespace Constellation.Domains.Auction.Application.Commands.AddVehicle
                     cmd.LoadCapacity ?? throw new ArgumentException("LoadCapacity required")
                 ),
 
-                VehicleType.Hatchback => new Hatchback(
+                EVehicleType.Hatchback => new Hatchback(
                     cmd.Id,
                     cmd.Manufacturer,
                     cmd.Model,

@@ -23,14 +23,11 @@ namespace Constellation.Domains.Auction.Application.Validators
             RuleFor(x => x.Year)
                 .InclusiveBetween(1886, DateTime.UtcNow.Year); 
 
-            RuleFor(x => x.StartingBid)
-                .GreaterThan(0);
-
             RuleFor(x => x.Type)
                 .IsInEnum();
 
             // Polymorphic validations
-            When(x => x.Type == VehicleType.Sedan || x.Type == VehicleType.Hatchback, () =>
+            When(x => x.Type == EVehicleType.Sedan || x.Type == EVehicleType.Hatchback, () =>
             {
                 RuleFor(x => x.NumberOfDoors)
                     .NotNull()
@@ -38,7 +35,7 @@ namespace Constellation.Domains.Auction.Application.Validators
                     .WithMessage("Number of doors is required for Sedan and Hatchback.");
             });
 
-            When(x => x.Type == VehicleType.SUV, () =>
+            When(x => x.Type == EVehicleType.SUV, () =>
             {
                 RuleFor(x => x.NumberOfSeats)
                     .NotNull()
@@ -46,7 +43,7 @@ namespace Constellation.Domains.Auction.Application.Validators
                     .WithMessage("Number of seats is required for SUV.");
             });
 
-            When(x => x.Type == VehicleType.Truck, () =>
+            When(x => x.Type == EVehicleType.Truck, () =>
             {
                 RuleFor(x => x.LoadCapacity)
                     .NotNull()

@@ -8,9 +8,8 @@ namespace Constellation.Domains.Auction.Application.Requests
         public string Manufacturer { get; set; } = default!;
         public string Model { get; set; } = default!;
         public int Year { get; set; }
-        public decimal StartingBid { get; set; }
 
-        public VehicleType Type { get; set; }
+        public EVehicleType Type { get; set; }
 
         // specific properties
         public int? NumberOfDoors { get; set; }

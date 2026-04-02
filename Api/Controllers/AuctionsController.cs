@@ -4,7 +4,6 @@ using Constellation.Domains.Auction.Application.Commands.StartAuction;
 using Constellation.Domains.Auction.Application.Requests;
 using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
-using System.Diagnostics.CodeAnalysis;
 
 namespace CarAuctionChallenge.Controllers
 {
@@ -30,11 +29,11 @@ namespace CarAuctionChallenge.Controllers
             };
             
             await handler.HandleAsync(command);
-            return Ok();
+            return Created();
         }
 
         [HttpPut("{auctionId}/close")]
-        public async Task<IActionResult> Close([NotNull] string auctionId, 
+        public async Task<IActionResult> Close(string auctionId, 
             [FromServices] ICloseAuctionCommandHandler handler)
         {
             var command = new CloseAuctionCommand()

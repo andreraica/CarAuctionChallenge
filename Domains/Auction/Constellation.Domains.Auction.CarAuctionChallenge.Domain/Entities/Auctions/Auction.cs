@@ -35,22 +35,22 @@
             IsActive = false;
         }
 
-        public void PlaceBid(string bidder, decimal amount)
+        public void PlaceBid(string bidderName, decimal amount)
         {
             if (!IsActive)
                 throw new InvalidOperationException("Auction is not active");
 
-            if (string.IsNullOrWhiteSpace(bidder))
-                throw new ArgumentException("Bidder is required");
+            if (string.IsNullOrWhiteSpace(bidderName))
+                throw new ArgumentException("Bidder Name is required");
 
             if (amount <= CurrentHighestBid)
-                throw new InvalidOperationException("Bid must be higher than current highest bid");
+                throw new InvalidOperationException($"Bid must be higher than current highest bid {CurrentHighestBid}");
 
-            var bid = new Bid(bidder, amount);
+            var bid = new Bid(bidderName, amount);
 
             _bids.Add(bid);
             CurrentHighestBid = amount;
-            CurrentWinner = bidder;
+            CurrentWinner = bidderName;
         }
     }
 }

@@ -38,9 +38,7 @@ namespace Constellation.Domains.Auction.Data.Repositories
 
         public async Task UpdateAsync(AuctionEntity auction)
         {
-            var auctionResult = await GetByIdAsync(auction.Id);
-
-            auctionResult = auction;
+            //Just simulating update in in-memory database, no actual implementation needed
         }
     }
 }

@@ -1,11 +1,13 @@
-﻿namespace Constellation.Domains.Auction.Data.Interfaces
+﻿using AuctionEntity = Constellation.Domains.Auction.Domain.Entities.Auctions.Auction;
+
+namespace Constellation.Domains.Auction.Data.Interfaces
 {
     public interface IAuctionRepository
     {
-        Task AddAsync(Domain.Entities.Auctions.Auction auction);
-        Task<IEnumerable<Domain.Entities.Auctions.Auction>> GetAllAsync();
-        Task<Domain.Entities.Auctions.Auction?> GetByIdAsync(string id);
-        Task UpdateAsync(Domain.Entities.Auctions.Auction auction);
-        Task<Domain.Entities.Auctions.Auction?> GetByVehicleIdAsync(string id);
+        Task AddAsync(AuctionEntity auction);
+        Task<IEnumerable<AuctionEntity>> GetAllAsync();
+        Task<AuctionEntity?> GetByIdAsync(string id);
+        Task UpdateAsync(AuctionEntity auction);
+        Task<AuctionEntity?> GetByVehicleIdAsync(string id);
     }
 }

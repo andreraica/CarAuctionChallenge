@@ -1,6 +1,7 @@
 # About Project
 
-
+This is a Auction API project developed using .NET Core. The API allows users to manage vehicles, start auctions, place bids, and close auctions. 
+The project was designed with scalability and maintainability in mind, following best practices such as Domain-Driven Design (DDD) and the CQRS pattern.
 
 
 # Scalability & Architectural Considerations
@@ -21,9 +22,6 @@ The CQRS (Command Query Responsibility Segregation) pattern was applied to separ
 
 * Resilience with Polly
 Retry policies were implemented using Polly to provide basic resilience and improve fault tolerance in transient failure scenarios.
-
-* Code Documentation
-The codebase includes comments to clarify design decisions and explain usage where necessary.
 
 * Swagger Documentation
 Swagger was added and is available in the development environment for API exploration and testing:

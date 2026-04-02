@@ -6,6 +6,7 @@
         public string Manufacturer { get; protected set; }
         public string Model { get; protected set; }
         public int Year { get; protected set; }
+        public decimal StartingBid { get; set; }
 
         protected Vehicle(
             string id,
@@ -23,7 +24,7 @@
             if (string.IsNullOrWhiteSpace(model))
                 throw new ArgumentException("Model cannot be empty");
 
-            if (year < 1800)
+            if (year < 1886)
                 throw new ArgumentException("Invalid year");
 
             if (startingBid < 0)

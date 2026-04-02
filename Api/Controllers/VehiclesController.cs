@@ -3,6 +3,7 @@ using Constellation.Domains.Auction.Application.Queries.SearchVehicles;
 using Constellation.Domains.Auction.Application.Requests;
 using Constellation.Domains.Auction.Application.Responses;
 using Constellation.Domains.Auction.Domain.Enums;
+using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CarAuctionChallenge.Controllers
@@ -33,8 +34,15 @@ namespace CarAuctionChallenge.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> AddAsync([FromBody] AddVehicleRequest request, [FromServices] IAddVehicleCommandHandler _handler)
+        public async Task<IActionResult> AddAsync([FromBody] AddVehicleRequest request, 
+            [FromServices] IAddVehicleCommandHandler _handler,
+            [FromServices] IValidator<AddVehicleRequest> validator)
         {
+            var validationResult = await validator.ValidateAsync(request);
+
+            if (!validationResult.IsValid)
+                return BadRequest(validationResult.Errors.Select(x => x.ErrorMessage));
+
             var command = new AddVehicleCommand()
             {
                 Id = request.Id,

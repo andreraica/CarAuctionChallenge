@@ -2,7 +2,9 @@
 using Constellation.Domains.Auction.Application.Commands.PlaceBid;
 using Constellation.Domains.Auction.Application.Commands.StartAuction;
 using Constellation.Domains.Auction.Application.Requests;
+using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
+using System.Diagnostics.CodeAnalysis;
 
 namespace CarAuctionChallenge.Controllers
 {
@@ -11,13 +13,20 @@ namespace CarAuctionChallenge.Controllers
     public class AuctionsController : ControllerBase
     {
         [HttpPost("start")]
-        public async Task<IActionResult> Start([FromBody] StartAuctionRequest startAuctionRequest, [FromServices] IStartAuctionCommandHandler handler)
+        public async Task<IActionResult> Start([FromBody] StartAuctionRequest request, 
+            [FromServices] IStartAuctionCommandHandler handler,
+            [FromServices] IValidator<StartAuctionRequest> validator)
         {
+            var validationResult = await validator.ValidateAsync(request);
+
+            if (!validationResult.IsValid)
+                return BadRequest(validationResult.Errors.Select(x => x.ErrorMessage));
+
             var command = new StartAuctionCommand()
             {
-                AuctionId = startAuctionRequest.AuctionId,
-                VehicleId = startAuctionRequest.VehicleId,
-                StartingBid = startAuctionRequest.StartingBid
+                AuctionId = request.AuctionId,
+                VehicleId = request.VehicleId,
+                StartingBid = request.StartingBid
             };
             
             await handler.HandleAsync(command);
@@ -25,7 +34,8 @@ namespace CarAuctionChallenge.Controllers
         }
 
         [HttpPut("{auctionId}/close")]
-        public async Task<IActionResult> Close(string auctionId, [FromServices] ICloseAuctionCommandHandler handler)
+        public async Task<IActionResult> Close([NotNull] string auctionId, 
+            [FromServices] ICloseAuctionCommandHandler handler)
         {
             var command = new CloseAuctionCommand()
             {
@@ -37,8 +47,15 @@ namespace CarAuctionChallenge.Controllers
         }
 
         [HttpPost("bid")]
-        public async Task<IActionResult> PlaceBid([FromBody] PlaceBidRequest request, [FromServices] IPlaceBidCommandHandler handler)
+        public async Task<IActionResult> PlaceBid([FromBody] PlaceBidRequest request, 
+            [FromServices] IPlaceBidCommandHandler handler,
+            [FromServices] IValidator<PlaceBidRequest> validator)
         {
+            var validationResult = await validator.ValidateAsync(request);
+
+            if (!validationResult.IsValid)
+                return BadRequest(validationResult.Errors.Select(x => x.ErrorMessage));
+
             var command = new PlaceBidCommand()
             {
                 Amount = request.Amount,

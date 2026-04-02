@@ -7,6 +7,9 @@
         public SUV(string id, string manufacturer, string model, int year, decimal startingBid, int numberOfSeats)
             : base(id, manufacturer, model, year, startingBid)
         {
+            if (numberOfSeats <= 0)
+                throw new ArgumentException("Invalid number of seats");
+
             NumberOfSeats = numberOfSeats;
         }
     }

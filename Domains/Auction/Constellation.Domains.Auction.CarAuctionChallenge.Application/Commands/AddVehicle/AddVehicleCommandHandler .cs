@@ -1,28 +1,35 @@
 ﻿using Constellation.Domains.Auction.Data.Interfaces;
 using Constellation.Domains.Auction.Domain.Entities.Vehicles;
 using Constellation.Domains.Auction.Domain.Enums;
+using Polly;
+using Polly.Retry;
 
 namespace Constellation.Domains.Auction.Application.Commands.AddVehicle
 {
     public class AddVehicleCommandHandler : IAddVehicleCommandHandler
     {
         private readonly IVehicleRepository _repository;
+        private readonly AsyncRetryPolicy _retryPolicy;
 
         public AddVehicleCommandHandler(IVehicleRepository repository)
         {
             _repository = repository;
+
+            _retryPolicy = Policy
+                .Handle<Exception>()
+                .WaitAndRetryAsync(3, retryAttempt => TimeSpan.FromMilliseconds(200 * retryAttempt));
         }
 
         public async Task HandleAsync(AddVehicleCommand command)
         {
-            // valida duplicidade
-            var existing = await _repository.GetByIdAsync(command.Id);
+            var existing = await _retryPolicy.ExecuteAsync(() => _repository.GetByIdAsync(command.Id));
+            
             if (existing != null)
                 throw new InvalidOperationException("Vehicle with same id already exists");
 
             var vehicle = AddVehicle(command);
 
-            await _repository.AddAsync(vehicle);
+            await _retryPolicy.ExecuteAsync(() => _repository.AddAsync(vehicle));
         }
 
         private Vehicle AddVehicle(AddVehicleCommand cmd)

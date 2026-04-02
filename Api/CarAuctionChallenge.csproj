@@ -13,7 +13,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Domains\Auction\Constellation.Domains.Auction.CarAuctionChallenge.Application\Constellation.Domains.Auction.Application.csproj" />
+    <ProjectReference Include="..\Domains\Auction\Constellation.Domains.Auction.CarAuctionChallenge.Application\Constellation.Domains.Auction.Application.csproj" />
   </ItemGroup>
 
 </Project>

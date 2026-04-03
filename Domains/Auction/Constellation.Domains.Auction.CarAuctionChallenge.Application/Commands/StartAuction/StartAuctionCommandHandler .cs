@@ -34,7 +34,7 @@ namespace Constellation.Domains.Auction.Application.Commands.StartAuction
             await CheckAuction(command);
             var vehicle = await CheckVehicleAsync(command);
 
-            var newAuction = new AuctionEntity(command.AuctionId, command.VehicleId, vehicle);
+            var newAuction = new AuctionEntity(command.AuctionId, vehicle);
 
             await _retryPolicy.ExecuteAsync(() => _auctionRepository.AddAsync(newAuction));
 

@@ -8,7 +8,10 @@
     <Project Path="Domains/Auction/Constellation.Domains.Auction.CarAuctionChallenge.Data/Constellation.Domains.Auction.Data.csproj" Id="5c99361a-36bb-4cf7-bfaf-bd393024d406" />
     <Project Path="Domains/Auction/Constellation.Domains.Auction.CarAuctionChallenge.Domain/Constellation.Domains.Auction.Domain.csproj" Id="d7151ed5-fa95-443d-ade1-ba7e80ce478a" />
   </Folder>
-  <Folder Name="/Domains/Auction/Tests/" />
+  <Folder Name="/Domains/Auction/Tests/">
+    <Project Path="Domains/Auction/Tests/Constellation.Domains.Auction.CarAuctionChallenge.Application.Tests/Constellation.Domains.Auction.CarAuctionChallenge.Application.Tests.csproj" Id="26b4ab76-6ebd-45ee-91d9-aedaeccccd2e" />
+    <Project Path="Domains/Auction/Tests/Constellation.Domains.Auction.CarAuctionChallenge.Domain.Tests/Constellation.Domains.Auction.CarAuctionChallenge.Domain.Tests.csproj" Id="9daa4b21-a3d4-41f8-aed4-a0b5ce3ca420" />
+  </Folder>
   <Folder Name="/Solution Items/">
     <File Path="readme.md" />
   </Folder>

@@ -12,6 +12,10 @@ namespace CarAuctionChallenge.Controllers
     [Route("api/[controller]")]
     public class AuctionsController : ControllerBase
     {
+
+        /// <summary>
+        /// Creates and starts a new auction for a given vehicle.
+        /// </summary>
         [HttpPost("start")]
         public async Task<IActionResult> Start([FromBody] StartAuctionRequest request, 
             [FromServices] IStartAuctionCommandHandler handler,
@@ -32,6 +36,9 @@ namespace CarAuctionChallenge.Controllers
             return Created(nameof(Close), auction.ToResponse());
         }
 
+        /// <summary>
+        /// Update Auction closing an active auction.
+        /// </summary>
         [HttpPut("{auctionId}/close")]
         public async Task<IActionResult> Close(string auctionId, 
             [FromServices] ICloseAuctionCommandHandler handler)
@@ -45,6 +52,9 @@ namespace CarAuctionChallenge.Controllers
             return Ok();
         }
 
+        /// <summary>
+        /// Place a bid on an valid auction.
+        /// </summary>
         [HttpPost("bid")]
         public async Task<IActionResult> PlaceBid([FromBody] PlaceBidRequest request, 
             [FromServices] IPlaceBidCommandHandler handler,

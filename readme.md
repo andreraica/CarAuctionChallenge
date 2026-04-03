@@ -24,9 +24,15 @@ The CQRS (Command Query Responsibility Segregation) pattern was applied to separ
 
 * Resilience with Polly
 Retry policies were implemented using Polly to provide basic resilience and improve fault tolerance in transient failure scenarios.
+
+* Thread Safety
+Some methods were implemented with thread safety in mind, ensuring that the application can handle concurrent requests
  
 * Fluent Validation
 Fluent Validation was used to implement validation rules for incoming requests, ensuring data integrity and providing clear
+
+* Unit tests
+Unit tests were implemented for the application and domain, covering the main use cases and ensuring that the business logic is correctly executed, using xUnit as the testing framework and Moq for mocking dependencies.
 
 * Extensions
 Extensions were implemented to enhance the readability and maintainability of the codebase, allowing for cleaner and more expressive code.
@@ -42,7 +48,7 @@ In general the project was guided by the specifications with some extra validati
 The following aspects were not implemented in this project:
 
 * Data Layer Unit Tests
-Unit tests were not applied to the data layer due to its simplicity. However, unit tests were implemented for other components that contain business logic.
+Unit tests were not applied to the data layer in full due to its simplicity. However, unit tests were implemented for other components that contain business logic.
 
 * Security
 No security policies were implemented. A possible improvement would be to use JWT authentication with [Authorize] attributes applied to a base controller.

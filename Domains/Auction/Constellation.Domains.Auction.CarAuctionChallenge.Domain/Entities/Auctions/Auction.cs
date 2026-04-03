@@ -35,14 +35,15 @@ namespace Constellation.Domains.Auction.Domain.Entities.Auctions
         /// Bids associated with auction.
         /// </summary>
         public IReadOnlyCollection<Bid> Bids => _bids.AsReadOnly();
+        private readonly Lock _lock = new();
 
-        public Auction(string id, string vehicleId, Vehicle vehicle)
+        public Auction(string id, Vehicle vehicle)
         {
             if (string.IsNullOrWhiteSpace(id))
                 throw new ArgumentException("Auction id is required");
 
-            if (string.IsNullOrWhiteSpace(vehicleId))
-                throw new ArgumentException("Vehicle id is required");
+            if (vehicle == null)
+                throw new ArgumentException("Vehicle is required");
 
             Id = id;
             Vehicle = vehicle;
@@ -56,10 +57,13 @@ namespace Constellation.Domains.Auction.Domain.Entities.Auctions
         /// <exception cref="InvalidOperationException">Thrown if the auction is inactive.</exception>
         public void Close()
         {
-            if (!IsActive)
-                throw new InvalidOperationException("Auction is not active");
+            lock (_lock)
+            {
+                if (!IsActive)
+                    throw new InvalidOperationException("Auction is not active");
 
-            IsActive = false;
+                IsActive = false;
+            }
         }
 
         /// <summary>
@@ -71,20 +75,22 @@ namespace Constellation.Domains.Auction.Domain.Entities.Auctions
         /// <exception cref="ArgumentException">Thrown if some arguments are invalid.</exception>
         public void PlaceBid(string bidderName, decimal amount)
         {
-            if (!IsActive)
-                throw new InvalidOperationException("Auction is not active");
-
             if (string.IsNullOrWhiteSpace(bidderName))
-                throw new ArgumentException("Bidder Name is required");
+                throw new ArgumentException("Bidder name is required", nameof(bidderName));
 
-            if (amount <= CurrentHighestBid)
-                throw new InvalidOperationException($"Bid must be higher than current highest bid {CurrentHighestBid}");
+            lock (_lock)
+            {
+                if (!IsActive)
+                    throw new InvalidOperationException("Auction is not active");
 
-            var bid = new Bid(bidderName, amount);
+                if (amount <= CurrentHighestBid)
+                    throw new InvalidOperationException($"Bid must be higher than current highest bid {CurrentHighestBid}");
 
-            _bids.Add(bid);
-            CurrentHighestBid = amount;
-            CurrentWinner = bidderName;
+                var bid = new Bid(bidderName, amount);
+                _bids.Add(bid);
+                CurrentHighestBid = amount;
+                CurrentWinner = bidderName;
+            }
         }
     }
 }
